@@ -1,0 +1,13 @@
+# Ensure consistent line endings
+* text=auto
+
+# Rust source
+*.rs text
+
+# Mark common binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.tar.gz binary
