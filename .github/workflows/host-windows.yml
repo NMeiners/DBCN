@@ -1,0 +1,30 @@
+name: Host Windows Build
+
+on:
+  push:
+    paths:
+      - 'host/**'
+  pull_request:
+    paths:
+      - 'host/**'
+
+jobs:
+  build-host-windows:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (stable)
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          profile: minimal
+
+      - name: Show versions
+        run: |
+          rustc --version
+          cargo --version
+
+      - name: Cargo check host
+        run: cargo check -p host --all-targets

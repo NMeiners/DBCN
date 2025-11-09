@@ -1,0 +1,3 @@
+# Production configuration for host
+log_level: info
+host_addr: "0.0.0.0:4000"

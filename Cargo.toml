@@ -1,2 +1,3 @@
 [workspace]
 members = ["host", "server"]
+resolver = "2"
