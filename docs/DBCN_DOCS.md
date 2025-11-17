@@ -2,42 +2,9 @@
 
 # Distributed Background Computation Network
 
-# Overview {#overview}
+# Overview
 
 The Distributed Background Computation Network (DBCN) is a program that utilizes idle compute resources of the host device without interrupting user activity to contribute to large computation tasks as dictated by the server. The owner of the host device is provided monetary benefits in exchange for allowing the DBCN to consume compute resources and internet bandwidth.
-
-# Table of Contents
-
-The table of contents can be viewed any time by going to “view” in the top right and clicking “Expand tabs & outlines sidebar.”
-
-* [Overview](#overview)  
-* [Business Proposal]()  
-* [Coding Standards]()  
-* [Host Architecture]()  
-  * [Host Dependency Model & Interfaces]()  
-    * [Core Interface Definitions]()  
-  * [Host Implementation Conventions]()  
-  * [Core Architecture]()  
-    * [Resource Governance & Adaptive Limits]()  
-    * [Task Admission & Lifecycle]()  
-    * [Checkpoint Manager]()  
-    * [Runtime Priorities]()  
-    * [Container Architecture]()  
-    * [Module-Specific Contracts]()  
-  * [Local Architecture]()  
-    * [Platform Abstraction]()  
-    * [Storage Layout]()  
-  * [Foreign Architecture]()  
-    * [Server Communication]()  
-    * [Networking Protocol Objects]()  
-  * [Security Architecture]()  
-  * [Workflow]()  
-  * [Core Data Models]()  
-    * [Work Unit Semantics]()  
-  * [Config]()  
-  * [Tests & Validation]()  
-* [Server Architecture]()  
-* [Glossary]()
 
 # Business Proposal
 
@@ -57,7 +24,7 @@ This proposal outlines multiple **implementation pathways**, **real-world applic
 
 ## **I. Implementations**
 
-### **1\. Foundational Monetization Framework**
+### **1. Foundational Monetization Framework**
 
 At the core of all DBCN business models lies a simple exchange principle:
 
@@ -72,7 +39,7 @@ This foundational framework enables integration with multiple industries and ser
 
 ---
 
-### **2\. Integrated Usage Compensation (Alternate Payment Model)**
+### **2. Integrated Usage Compensation (Alternate Payment Model)**
 
 This implementation embeds DBCN as an **alternative payment mechanism** for monetizable software or services.
 
@@ -116,7 +83,7 @@ Rather than paying directly, users allow the DBCN to run during software use or 
 
 ---
 
-### **3\. Distributed AI/ML Market Analytics Engine**
+### **3. Distributed AI/ML Market Analytics Engine**
 
 This implementation positions DBCN as a **decentralized analytics platform** supporting AI/ML-driven financial trading.
 
@@ -158,7 +125,7 @@ Each connected device performs small-scale analytical computations contributing 
 
 ---
 
-### **4\. Third-Party Compute Leasing Platform**
+### **4. Third-Party Compute Leasing Platform**
 
 The DBCN can function as a **brokered computation marketplace**, leasing collective processing power from users to external organizations that require scalable compute infrastructure.
 
@@ -202,31 +169,31 @@ Future scalability may be achieved through **operating system-level integration*
 
 ## **II. Applications**
 
-### **1\. Consumer Software Integration**
+### **1. Consumer Software Integration**
 
 * Enables free or discounted premium software through background computation.
 
 * Applicable to VPNs, media platforms, cloud storage, and gaming ecosystems.
 
-### **2\. Research and Development Outsourcing**
+### **2. Research and Development Outsourcing**
 
 * Provides a distributed computation platform for universities, laboratories, and startups.
 
 * Ideal for AI/ML research, genomic simulations, or environmental modeling.
 
-### **3\. Financial Services**
+### **3. Financial Services**
 
 * Powers algorithmic trading and predictive analytics systems.
 
 * Facilitates large-scale backtesting and data modeling without expensive dedicated infrastructure.
 
-### **4\. Decentralized Cloud Compute**
+### **4. Decentralized Cloud Compute**
 
 * Offers a competitive alternative to major cloud providers by leveraging idle consumer devices.
 
 * Targets temporary or high-throughput computational workloads.
 
-### **5\. Web3 Integration**
+### **5. Web3 Integration**
 
 * Incorporates token-based rewards for transparency and decentralization.
 
@@ -236,15 +203,15 @@ Future scalability may be achieved through **operating system-level integration*
 
 ## **III. User Return & Incentive Structures**
 
-### **1\. Direct Compensation**
+### **1. Direct Compensation**
 
 Users receive payouts proportionate to verified compute contributions, measured through automated telemetry. Payments may be issued in fiat currency, tokens, or redeemable credits.
 
-### **2\. Service Access Substitution**
+### **2. Service Access Substitution**
 
 Users gain premium access to partnered applications or services in exchange for compute participation, effectively “paying” with device resources instead of money.
 
-### **3\. Tokenized Rewards**
+### **3. Tokenized Rewards**
 
 A native token or credit system may represent:
 
@@ -254,11 +221,11 @@ A native token or credit system may represent:
 
 * Governance rights or staking opportunities.
 
-### **4\. Gamified Participation**
+### **4. Gamified Participation**
 
 Engagement incentives can include ranking systems, contribution bonuses, or milestone rewards, creating an active and loyal user community.
 
-### **5\. Transparency and User Control**
+### **5. Transparency and User Control**
 
 Users can view and manage:
 
@@ -376,7 +343,7 @@ The main layers of the host program are:
 
    * Initialize a **minimal logger** with default level (`info`) before config is loaded.
 
-   * Set up a **panic hook** for crash reporting (panic messages \+ backtraces to stderr / logs).
+   * Set up a **panic hook** for crash reporting (panic messages + backtraces to stderr / logs).
 
    * Parse CLI arguments:
 
@@ -628,7 +595,7 @@ The main layers of the host program are:
 
    * Integration tests that mimic full daemon behavior using mocks and/or test harnesses.
 
-   * Cross-module tests (e.g., scheduler \+ checkpoint \+ paging interactions).
+   * Cross-module tests (e.g., scheduler + checkpoint + paging interactions).
 
    * Regression tests for critical bugs.
 
@@ -905,7 +872,7 @@ This section defines the coding and style requirements for all host-side DBCN co
 
 45. **Follow Rustfmt and Clippy conventions** without overrides.
 
-46. **Maximum function length: \~50 lines** unless absolutely justified.
+46. **Maximum function length: ~50 lines** unless absolutely justified.
 
 47. **Prefer early returns** to complex nested branches.
 
@@ -1106,7 +1073,7 @@ Types referenced here (`TaskEnvelope`, `TaskResultEnvelope`, etc.) are defined i
 
 **Invariants:**
 
-* `write` must be **atomic** with respect to crashes (e.g., via temp file \+ rename).
+* `write` must be **atomic** with respect to crashes (e.g., via temp file + rename).
 
 * All methods must be **non-blocking** at the async level (use `tokio::fs` or equivalent).
 
@@ -1180,7 +1147,7 @@ Types referenced here (`TaskEnvelope`, `TaskResultEnvelope`, etc.) are defined i
 
    * `cpu_usage_percent`: overall machine usage (0.0–100.0), not per-core or per-process.
 
-   * `io_activity_score`: 0–100, 0 \= idle, 100 \= max observed load.
+   * `io_activity_score`: 0–100, 0 = idle, 100 = max observed load.
 
    * `temperature_celsius`: CPU package temp if multiple sensors exist.
 
@@ -1435,7 +1402,7 @@ No loop busy-waits or performs blocking sync I/O.
 
 ---
 
-## **1\. Daemon Controller**
+## **1. Daemon Controller**
 
 The daemon is implemented in `core/controller/daemon.rs`.
 
@@ -1635,7 +1602,7 @@ Loops must:
 
 ---
 
-## **2\. Scheduler**
+## **2. Scheduler**
 
 The scheduler is implemented in `core/controller/scheduler.rs`.
 
@@ -1789,7 +1756,7 @@ Codex must ensure the scheduler exposes hooks to consult lifecycle state and cri
 
 ---
 
-## **3\. State Tracking**
+## **3. State Tracking**
 
 State tracking lives in `core/controller/state.rs`.
 
@@ -1838,7 +1805,7 @@ Codex should **not** serialize arbitrary Rust structs directly as the on-disk fo
 
 ---
 
-## **4\. Telemetry**
+## **4. Telemetry**
 
 Telemetry logic lives in `core/controller/telemetry.rs`.
 
@@ -1937,7 +1904,7 @@ Platform-specific sampling is provided by:
     
   ---
 
-  ## **1\. Inputs (Resource Sampling)**
+  ## **1. Inputs (Resource Sampling)**
 
 Every sampling interval, the daemon obtains a `ResourceSnapshot` via:
 
@@ -1952,7 +1919,7 @@ Every sampling interval, the daemon obtains a `ResourceSnapshot` via:
 
 Codex must ensure:
 
-* Each provider call completes in \< 30ms.
+* Each provider call completes in < 30ms.
 
 * Missing metrics return `None` or `ResourceError::Unsupported`.
 
@@ -1960,9 +1927,9 @@ Codex must ensure:
 
   ---
 
-  ## **2\. Adaptive Resource Budgeting (DAR-B)**
+  ## **2. Adaptive Resource Budgeting (DAR-B)**
 
-DAR-B converts real-time metrics \+ config into a derived **ResourceBudget**:
+DAR-B converts real-time metrics + config into a derived **ResourceBudget**:
 
 * `struct ResourceBudget {`  
 *     `max_cpu_for_daemon: f32,`  
@@ -2040,23 +2007,23 @@ Conditions for entering **Paused**:
 
 * User active (optional heuristic).
 
-* CPU usage spike \> `burst_threshold_percent` within \< 100 ms.
+* CPU usage spike > `burst_threshold_percent` within < 100 ms.
 
 * IO latency spike (platform-specific).
 
-* Memory free \< threshold.
+* Memory free < threshold.
 
 Paused state effects:
 
 * Scheduling loop stops dispatching tasks.
 
-* Running tasks may be checkpointed \+ paged out.
+* Running tasks may be checkpointed + paged out.
 
 * All loops continue running, but at reduced cadence.
 
   ---
 
-  ## **3\. Thermal Protection Logic**
+  ## **3. Thermal Protection Logic**
 
 If `temperature_celsius` exceeds config limit:
 
@@ -2068,13 +2035,13 @@ If `temperature_celsius` exceeds config limit:
 
 * Prefer checkpointing so tasks can resume after cooldown.
 
-* Exit `Degraded` only when temperature returns to safe range \+ hysteresis threshold (e.g., 5°C below limit).
+* Exit `Degraded` only when temperature returns to safe range + hysteresis threshold (e.g., 5°C below limit).
 
 Codex must implement hysteresis to avoid state thrashing.
 
 ---
 
-## **4\. Burst Detection Heuristics**
+## **4. Burst Detection Heuristics**
 
 Triggers for `Paused`:
 
@@ -2257,7 +2224,7 @@ This ensures tasks behave deterministically across paging events.
 
 ---
 
-# **1\. Task Admission**
+# **1. Task Admission**
 
 `TaskAdmission` lives inside:
 
@@ -2276,11 +2243,11 @@ A task is admitted ONLY if:
 
 * Resource request is within sane bounds:
 
-  * CPU \<= 8 cores
+  * CPU <= 8 cores
 
-  * Memory \<= configured cap
+  * Memory <= configured cap
 
-  * IO \<= configured cap
+  * IO <= configured cap
 
 * Metadata version is supported.
 
@@ -2290,7 +2257,7 @@ Admission must not panic.
 
 ---
 
-# **2\. Task Queue**
+# **2. Task Queue**
 
 `TaskQueue` is an in-memory queue with:
 
@@ -2328,7 +2295,7 @@ Codex must ensure queue supports:
 
   ---
 
-  # **3\. Task Lifecycle States**
+  # **3. Task Lifecycle States**
 
 The following states exist:
 
@@ -2361,7 +2328,7 @@ Invalid transitions must return errors.
 
 ---
 
-# **4\. Execution Pipeline**
+# **4. Execution Pipeline**
 
 Execution logic resides in:
 
@@ -2376,7 +2343,7 @@ Responsibilities:
 
 3. Start container and await completion.
 
-4. Monitor progress \+ collect stdout/stderr.
+4. Monitor progress + collect stdout/stderr.
 
 5. Serialize and store results via `StorageBackend`.
 
@@ -2409,7 +2376,7 @@ Used by scheduler, lifecycle, container manager, and pager.
 
 ## **Responsibilities**
 
-### **1\. Create Checkpoints**
+### **1. Create Checkpoints**
 
 Serialize:
 
@@ -2427,7 +2394,7 @@ Serialize:
 
 * Incremental hash (for progress verification)
 
-  ### **2\. Store Checkpoints**
+  ### **2. Store Checkpoints**
 
 Use:
 
@@ -2440,7 +2407,7 @@ Use:
   * `IntegrityChecker::hash`  
     
 
-    ### **3\. Restore Checkpoints**
+    ### **3. Restore Checkpoints**
 
 Use:
 
@@ -2457,7 +2424,7 @@ Then:
 
 * Restore metadata, counters, critical section flags
 
-  ### **4\. Validate Checkpoints**
+  ### **4. Validate Checkpoints**
 
 * Recompute digest
 
@@ -2467,7 +2434,7 @@ Then:
 
 * Reject partial or corrupted checkpoints
 
-  ### **5\. Provide Checkpoint Metadata**
+  ### **5. Provide Checkpoint Metadata**
 
 Expose information to lifecycle:
 
@@ -2535,7 +2502,7 @@ These constraints influence the scheduler and lifecycle through explicit public 
 
 To avoid nondeterministic race conditions, Codex must enforce the following **global precedence rules**:
 
-### **1\. Lifecycle Manager \> Scheduler (during critical sections)**
+### **1. Lifecycle Manager > Scheduler (during critical sections)**
 
 Lifecycle guards prevent scheduler from:
 
@@ -2548,9 +2515,9 @@ Lifecycle guards prevent scheduler from:
 * Checkpointing  
    inside critical sections.
 
-### **2\. Scheduler \> TaskQueue ordering (in Degraded mode)**
+### **2. Scheduler > TaskQueue ordering (in Degraded mode)**
 
-If DaemonState \= `Degraded`:
+If DaemonState = `Degraded`:
 
 * Scheduler may bypass default queue order.
 
@@ -2558,7 +2525,7 @@ If DaemonState \= `Degraded`:
 
 * It may avoid memory-intensive tasks entirely.
 
-### **3\. ResourceManager \> Scheduler (Paused/Degraded states)**
+### **3. ResourceManager > Scheduler (Paused/Degraded states)**
 
 If system constraints demand halting execution:
 
@@ -2566,7 +2533,7 @@ If system constraints demand halting execution:
 
 * Running tasks may be checkpointed or throttled.
 
-### **4\. CheckpointManager \> ContainerManager (when paging is needed)**
+### **4. CheckpointManager > ContainerManager (when paging is needed)**
 
 Paging requires:
 
@@ -2578,7 +2545,7 @@ Paging requires:
 
 Container manager must yield to checkpoint manager requests.
 
-### **5\. Shutdown \> All**
+### **5. Shutdown > All**
 
 Shutdown overrides all subsystems:
 
@@ -2648,7 +2615,7 @@ Container logic **never** calls OS APIs directly.
 
 ---
 
-# **1\. Container System Overview**
+# **1. Container System Overview**
 
 The DBCN host uses a **three-layer container model**:
 
@@ -2663,7 +2630,7 @@ Each layer has distinct responsibilities.
 
 ---
 
-# **2\. Template Container**
+# **2. Template Container**
 
 *(Static, read-only base image)*
 
@@ -2685,7 +2652,7 @@ Template containers are:
 
 * Stored under: `dbcn_root/containers/templates/`
 
-* Validated via integrity hash \+ signature
+* Validated via integrity hash + signature
 
 * Cached across tasks
 
@@ -2722,7 +2689,7 @@ If no matching template exists → task fails immediately with a clear error.
 
 ---
 
-# **3\. Skeleton Container**
+# **3. Skeleton Container**
 
 *(Lightweight, pageable execution context)*
 
@@ -2800,7 +2767,7 @@ Skeleton containers must be **OS-agnostic**.
 
 ---
 
-# **4\. Runtime Container Instance**
+# **4. Runtime Container Instance**
 
 *(Live execution layer)*
 
@@ -2878,9 +2845,9 @@ Codex should generate trait-based implementations so local/platform handles OS d
 
 ---
 
-# **5\. Paging Integration**
+# **5. Paging Integration**
 
-*(The container must be pageable via skeleton \+ checkpoint)*
+*(The container must be pageable via skeleton + checkpoint)*
 
 Paging allows the daemon to temporarily unload a task’s working set under:
 
@@ -2932,7 +2899,7 @@ The container must support:
 
 6. **Rehydrate**
 
-   * Merge template \+ skeleton
+   * Merge template + skeleton
 
    * Restore checkpoint
 
@@ -2954,7 +2921,7 @@ Codex must enforce these guards explicitly.
 
 ---
 
-# **6\. Container Manager**
+# **6. Container Manager**
 
 *(Master controller for container lifecycle)*
 
@@ -2969,7 +2936,7 @@ Located in:
 
 * Start and monitor container processes
 
-* Stop \+ destroy containers
+* Stop + destroy containers
 
 * Enforce `ContainerSpec` limits
 
@@ -3038,7 +3005,7 @@ Codex must generate:
     
   ---
 
-  # **7\. Image Management**
+  # **7. Image Management**
 
 *(Template loading & verification)*
 
@@ -3064,7 +3031,7 @@ Codex must generate:
 
   ---
 
-  # **8\. Sandbox Layer**
+  # **8. Sandbox Layer**
 
 *(User-invisible security boundary)*
 
@@ -3091,7 +3058,7 @@ Sandboxing provides:
 
 * Networking is **disabled** unless `enable_networking = true`.
 
-* File access limited to the working directory \+ specified mounts.
+* File access limited to the working directory + specified mounts.
 
 * Syscalls restricted to a whitelisted set (platform-dependent).
 
@@ -3105,7 +3072,7 @@ The sandbox layer does not enforce resource budgets — that is handled by the i
 
 ---
 
-# **9\. Isolation Layer**
+# **9. Isolation Layer**
 
 *(OS-level controls: cgroups, Job Objects, namespaces)*
 
@@ -3170,9 +3137,9 @@ Codex must keep these implementations in `local`, not `core`.
 
 5. **Start container**
 
-6. **Monitor execution \+ progress**
+6. **Monitor execution + progress**
 
-7. **On memory or thermal pressure → checkpoint \+ page out**
+7. **On memory or thermal pressure → checkpoint + page out**
 
 8. **On completion → collect results**
 
@@ -3188,35 +3155,35 @@ Codex must generate container logic with these exact phases.
 
 Codex must include explicit handling for:
 
-### **1\. Template missing**
+### **1. Template missing**
 
 → Task fails with `TemplateUnavailable`.
 
-### **2\. Integrity failure**
+### **2. Integrity failure**
 
 → Task rejected immediately; log and abort.
 
-### **3\. Container creation failure**
+### **3. Container creation failure**
 
 → Requeue task once (or configurable), otherwise fail.
 
-### **4\. Isolation failure**
+### **4. Isolation failure**
 
 → Stop container, fail task.
 
-### **5\. Sandbox setup failure**
+### **5. Sandbox setup failure**
 
 → Fail task; never run unsafe container.
 
-### **6\. Checkpoint or paging failure**
+### **6. Checkpoint or paging failure**
 
 → Fail task unless failure happens outside critical section, where retry is allowed.
 
-### **7\. Unexpected exit code**
+### **7. Unexpected exit code**
 
 → Mark task `Failed` with container logs saved under `tasks/results/`.
 
-### **8\. Timeout**
+### **8. Timeout**
 
 → ContainerManager forcibly kills container, possibly after checkpoint if safe.
 
@@ -3522,7 +3489,7 @@ Codex must mirror this layout.
 
 ---
 
-## **1\. Storage (local/storage)**
+## **1. Storage (local/storage)**
 
 Implements `StorageBackend` using the host filesystem under `dbcn_root`.
 
@@ -3564,7 +3531,7 @@ And implement `StorageBackend`:
 
 * `read` → use `tokio::fs::read`
 
-* `write` → use temp file \+ `rename` for atomicity
+* `write` → use temp file + `rename` for atomicity
 
 * `exists` → `tokio::fs::metadata`
 
@@ -3582,7 +3549,7 @@ And implement `StorageBackend`:
 
 ---
 
-## **2\. Paging (local/paging)**
+## **2. Paging (local/paging)**
 
 Implements the `Pager` trait using the filesystem for backing storage.
 
@@ -3650,7 +3617,7 @@ Codex must generate something like:
 
 ---
 
-## **3\. Logging (local/logging)**
+## **3. Logging (local/logging)**
 
 Local logging writes host daemon logs to the filesystem. It complements any stdout/console logs configured in `main`.
 
@@ -3712,7 +3679,7 @@ Each module provides:
 
 ## **Responsibilities**
 
-### **1\. Implement PlatformResourceProvider**
+### **1. Implement PlatformResourceProvider**
 
 Each platform module must implement:
 
@@ -3744,7 +3711,7 @@ as an implementation of `PlatformResourceProvider`:
 
 **Invariants:**
 
-1. Sampling must be fast (\< 30ms).
+1. Sampling must be fast (< 30ms).
 
 2. Values must be **normalized**:
 
@@ -3760,7 +3727,7 @@ as an implementation of `PlatformResourceProvider`:
 
    * Never block or panic.
 
-### **2\. Isolation and Resource Control Hooks**
+### **2. Isolation and Resource Control Hooks**
 
 Platform modules also provide helpers (for container isolation layer in `core/container/isolation.rs`), for example:
 
@@ -3870,7 +3837,7 @@ The `StorageBackend` implementation must:
 
    * Handle concurrent reads and writes without data races at the filesystem level.
 
-   * Use OS semantics \+ internal coordination if needed.
+   * Use OS semantics + internal coordination if needed.
 
 3. Support streaming for large payloads (optional extension):
 
@@ -3983,7 +3950,7 @@ Codex must mirror this or a very similar structure and keep responsibilities sep
 
 ---
 
-## **1\. Responsibilities**
+## **1. Responsibilities**
 
 The networking layer must:
 
@@ -4023,7 +3990,7 @@ The networking layer must:
 
 ---
 
-## **2\. NetworkBridge Implementation (foreign/session.rs)**
+## **2. NetworkBridge Implementation (foreign/session.rs)**
 
 `foreign/session.rs` must contain a concrete struct (e.g., `NetworkSession`) that implements `NetworkBridge`:
 
@@ -4057,7 +4024,7 @@ And an implementation:
 
 ---
 
-## **3\. net.rs (Low-Level Networking)**
+## **3. net.rs (Low-Level Networking)**
 
 `foreign/net.rs` encapsulates the low-level HTTP/TCP client and retry/backoff logic.
 
@@ -4092,13 +4059,13 @@ Codex must classify:
 
 * HTTP 5xx → transient (retry)
 
-* HTTP 4xx (other than 429\) → permanent (no retry)
+* HTTP 4xx (other than 429) → permanent (no retry)
 
 * HTTP 429 → transient with backoff (respect server hints if present)
 
 ---
 
-## **4\. protocol.rs (Serialization Layer)**
+## **4. protocol.rs (Serialization Layer)**
 
 `foreign/protocol.rs` defines how protocol objects map to on-the-wire representation.
 
@@ -4131,7 +4098,7 @@ Serialization rules must exactly match the definitions in **Networking Protocol 
 
 ---
 
-## **5\. transport.rs (High-Level Requests)**
+## **5. transport.rs (High-Level Requests)**
 
 `foreign/transport.rs` sits between `net.rs` and `session.rs`.
 
@@ -4156,7 +4123,7 @@ Codex must keep business logic (e.g., “how many tasks to ask for”) **outside
 
 ---
 
-## **6\. api.rs (Future Extension)**
+## **6. api.rs (Future Extension)**
 
 `foreign/api.rs` can contain higher-level API helpers:
 
@@ -4188,7 +4155,7 @@ This section defines:
 
 ---
 
-## **1\. Progress Reporting Semantics**
+## **1. Progress Reporting Semantics**
 
 Progress reports are separate from final results and must:
 
@@ -4242,7 +4209,7 @@ Each progress report includes:
 
 ---
 
-## **2\. Frequency and Triggers**
+## **2. Frequency and Triggers**
 
 Progress reports are sent:
 
@@ -4270,7 +4237,7 @@ Codex must ensure these triggers result in calls to `NetworkBridge::send_progres
 
 ---
 
-## **3\. Validation Fields**
+## **3. Validation Fields**
 
 The server uses progress reports to:
 
@@ -4308,7 +4275,7 @@ Codex must ensure that:
 
 ---
 
-## **4\. Host → Server Calls (NetworkBridge)**
+## **4. Host → Server Calls (NetworkBridge)**
 
 The `NetworkBridge` trait is extended with:
 
@@ -4340,7 +4307,7 @@ This section defines the wire-level objects exchanged between host and server. C
 
 ---
 
-## **1\. TaskEnvelope**
+## **1. TaskEnvelope**
 
 *(Server → Host)*
 
@@ -4386,7 +4353,7 @@ If validation fails → reject task, log error, and do not admit into queue.
 
 ---
 
-## **2\. TaskResultEnvelope**
+## **2. TaskResultEnvelope**
 
 *(Host → Server)*
 
@@ -4436,11 +4403,11 @@ Codex must ensure:
 
 * `signature` is computed over canonical serialized form of the envelope, excluding signature field.
 
-* Large result\_payload should be handled carefully (optional streaming extension, but base spec can use full in-memory Vec).
+* Large result_payload should be handled carefully (optional streaming extension, but base spec can use full in-memory Vec).
 
 ---
 
-## **3\. TaskProgressEnvelope**
+## **3. TaskProgressEnvelope**
 
 *(Host → Server)*
 
@@ -4494,7 +4461,7 @@ Codex must ensure:
 
 ---
 
-## **4\. Serialization Rules**
+## **4. Serialization Rules**
 
 Codex must adhere to:
 
@@ -4516,7 +4483,7 @@ Codex must adhere to:
 
 ---
 
-## **5\. Networking Contract for Codex**
+## **5. Networking Contract for Codex**
 
 Codex must generate:
 
@@ -4576,7 +4543,7 @@ All crypto operations in the host must go through this module.
 
 ---
 
-## **1\. Module Layout**
+## **1. Module Layout**
 
 Conceptual layout:
 
@@ -4589,7 +4556,7 @@ Codex must mirror or closely approximate this structure.
 
 ---
 
-## **2\. Goals & Invariants**
+## **2. Goals & Invariants**
 
 Security layer must guarantee:
 
@@ -4623,7 +4590,7 @@ Security layer must guarantee:
 
 ---
 
-## **3\. SecurityProvider Implementation (security/crypto.rs \+ key\_mgmt.rs)**
+## **3. SecurityProvider Implementation (security/crypto.rs + key_mgmt.rs)**
 
 `SecurityProvider` is the main crypto interface consumed by other modules.
 
@@ -4688,7 +4655,7 @@ Implement `SecurityProvider` methods:
 
 ---
 
-## **4\. IntegrityChecker Implementation (security/integrity.rs)**
+## **4. IntegrityChecker Implementation (security/integrity.rs)**
 
 `IntegrityChecker` provides a high-level API for hashing and verifying integrity of data. It wraps the hash function selected by `SecurityProvider` or `SecurityConfig`.
 
@@ -4737,7 +4704,7 @@ Codex must implement:
 
 ---
 
-## **5\. Key Management (security/key\_mgmt.rs)**
+## **5. Key Management (security/key_mgmt.rs)**
 
 Key management handles:
 
@@ -4792,7 +4759,7 @@ If keys are invalid or corrupted:
 
 ---
 
-## **6\. Config & Template Protection**
+## **6. Config & Template Protection**
 
 Security must support:
 
@@ -4826,7 +4793,7 @@ Security must support:
 
 ---
 
-## **7\. Threat Model (High-Level)**
+## **7. Threat Model (High-Level)**
 
 The host must assume:
 
@@ -4856,7 +4823,7 @@ Therefore:
 
 ---
 
-## **8\. Cross-Layer Responsibilities**
+## **8. Cross-Layer Responsibilities**
 
 **Security layer**:
 
@@ -4896,7 +4863,7 @@ Codex must treat this as a **step-by-step blueprint** for how control flows thro
 
 ---
 
-## **1\. Process Start (`main.rs`)**
+## **1. Process Start (`main.rs`)**
 
 1. **Initialize panic hook**
 
@@ -4938,7 +4905,7 @@ Codex must treat this as a **step-by-step blueprint** for how control flows thro
 
 ---
 
-## **2\. Application Bootstrap (`app::bootstrap`)**
+## **2. Application Bootstrap (`app::bootstrap`)**
 
 `app::bootstrap::start()` is responsible for preparing the environment and starting the daemon.
 
@@ -4950,7 +4917,7 @@ Codex must treat this as a **step-by-step blueprint** for how control flows thro
 
    * Else:
 
-     * Use default location (e.g., user home directory \+ `.dbcn`).
+     * Use default location (e.g., user home directory + `.dbcn`).
 
    * Normalize to absolute path.
 
@@ -5074,7 +5041,7 @@ Codex must treat this as a **step-by-step blueprint** for how control flows thro
 
 ---
 
-## **3\. AppHandle::run and Signal Handling**
+## **3. AppHandle::run and Signal Handling**
 
 `AppHandle::run()` is the main entry for running the daemon with proper signal handling.
 
@@ -5130,7 +5097,7 @@ Codex must ensure that `AppHandle::run()` is the only place where OS signals dir
 
 ---
 
-## **4\. Daemon Startup (Inside `core/controller/daemon.rs`)**
+## **4. Daemon Startup (Inside `core/controller/daemon.rs`)**
 
 When `AppHandle::run()` calls `daemon.run()`:
 
@@ -5170,7 +5137,7 @@ When `AppHandle::run()` calls `daemon.run()`:
 
 ---
 
-## **5\. Steady-State Operation (Loop Behaviors)**
+## **5. Steady-State Operation (Loop Behaviors)**
 
 ### **5.1 Resource Monitor Loop**
 
@@ -5282,7 +5249,7 @@ When `AppHandle::run()` calls `daemon.run()`:
 
 ---
 
-## **6\. Shutdown Workflow**
+## **6. Shutdown Workflow**
 
 Shutdown is always initiated by a call to `daemon.request_shutdown()` (typically because `AppHandle` observed a signal or internal fatal condition).
 
@@ -5374,7 +5341,7 @@ Codex must ensure all these steps are explicitly reflected in the actual impleme
 
 ---
 
-## **7\. Error Handling Policy (Cross-Cutting)**
+## **7. Error Handling Policy (Cross-Cutting)**
 
 Across the workflow:
 
@@ -5432,7 +5399,7 @@ Codex must treat these as the **canonical types** referenced throughout `core`, 
 
 ---
 
-## **1\. Task Models**
+## **1. Task Models**
 
 ### **1.1 TaskState**
 
@@ -5528,9 +5495,9 @@ Used by:
 
 Constraints to be enforced:
 
-* `cpu_cores` must be \> 0.0 and \<= configured cap.
+* `cpu_cores` must be > 0.0 and <= configured cap.
 
-* `memory_bytes` must be \> 0 and \<= configured cap.
+* `memory_bytes` must be > 0 and <= configured cap.
 
 * `io_bytes_per_sec` must not exceed host’s configured IO limit.
 
@@ -5562,7 +5529,7 @@ Codex must ensure:
 
 ---
 
-## **2\. Resource Models**
+## **2. Resource Models**
 
 ### **2.1 ResourceSnapshot**
 
@@ -5587,7 +5554,7 @@ Generated by `ResourceManager` using `PlatformResourceProvider`.
 
 ### **2.2 ResourceBudget**
 
-Derived from `ResourceSnapshot` \+ `ResourceConfig`:
+Derived from `ResourceSnapshot` + `ResourceConfig`:
 
 `pub struct ResourceBudget {`  
     `pub max_cpu_for_daemon: f32,         // 0.0–100.0 of total system capacity`  
@@ -5601,7 +5568,7 @@ Used by the scheduler to determine how many and which tasks to run concurrently.
 
 ---
 
-## **3\. Controller Models**
+## **3. Controller Models**
 
 ### **3.1 DaemonState**
 
@@ -5642,7 +5609,7 @@ Accessed through thread-safe wrappers (e.g., `Arc<RwLock<ControllerState>>`).
 
 ---
 
-## **4\. Telemetry Models**
+## **4. Telemetry Models**
 
 ### **4.1 ControllerTelemetry**
 
@@ -5687,7 +5654,7 @@ Codex must treat them as **monotonic logical counters**, not tied directly to CP
 
 ---
 
-## **1\. Definition**
+## **1. Definition**
 
 * `estimated_work_units_total` (from `TaskMetadata.estimated_work_units`) — coarse estimate given by server.
 
@@ -5697,7 +5664,7 @@ Codex must treat them as **monotonic logical counters**, not tied directly to CP
 
 ---
 
-## **2\. Invariants**
+## **2. Invariants**
 
 Codex must enforce:
 
@@ -5719,7 +5686,7 @@ If `estimated_work_units_total` is zero or missing:
 
 ---
 
-## **3\. Executor Responsibilities**
+## **3. Executor Responsibilities**
 
 The executor (in `core/task/executor.rs`) must:
 
@@ -5747,7 +5714,7 @@ Config is typically loaded from `dbcn_root/config/host.toml` (or JSON/YAML as ch
 
 ---
 
-## **1\. Top-Level HostConfig**
+## **1. Top-Level HostConfig**
 
 `pub struct HostConfig {`  
     `pub general: GeneralConfig,`  
@@ -5771,7 +5738,7 @@ Codex must implement:
 
 ---
 
-## **2\. GeneralConfig**
+## **2. GeneralConfig**
 
 `pub struct GeneralConfig {`  
     `pub log_level: LogLevel,         // e.g., Trace/Debug/Info/Warn/Error`  
@@ -5786,7 +5753,7 @@ Validation:
 
 ---
 
-## **3\. NetworkConfig**
+## **3. NetworkConfig**
 
 `pub struct NetworkConfig {`  
     `pub enable_sync: bool,`  
@@ -5808,13 +5775,13 @@ Validation rules:
 
 * `fetch_batch_size > 0`.
 
-* Intervals and timeouts must be \> 0\.
+* Intervals and timeouts must be > 0.
 
 * `retry_backoff_ms <= max_backoff_ms`.
 
 ---
 
-## **4\. StorageConfig**
+## **4. StorageConfig**
 
 `pub struct StorageConfig {`  
     `pub root_path: String,       // canonical absolute path`  
@@ -5842,7 +5809,7 @@ Validation rules:
 
 ---
 
-## **5\. ResourceConfig**
+## **5. ResourceConfig**
 
 `pub struct ResourceConfig {`  
     `pub sample_interval_ms: u64,`  
@@ -5871,7 +5838,7 @@ Validation:
 
 ---
 
-## **6\. SecurityConfig**
+## **6. SecurityConfig**
 
 `pub struct SecurityConfig {`  
     `pub hash_algorithm: String,        // e.g., "sha256"`  
@@ -5895,7 +5862,7 @@ Validation:
 
 ---
 
-## **7\. ContainerConfig**
+## **7. ContainerConfig**
 
 `pub struct ContainerConfig {`  
     `pub max_concurrent_containers: usize,`
@@ -5921,7 +5888,7 @@ Validation:
 
 ---
 
-## **8\. TelemetryConfig**
+## **8. TelemetryConfig**
 
 `pub struct TelemetryConfig {`  
     `pub enabled: bool,`  
@@ -5937,7 +5904,7 @@ Validation:
 
 ---
 
-## **9\. TaskQueueConfig**
+## **9. TaskQueueConfig**
 
 `pub struct TaskQueueConfig {`  
     `pub max_pending_tasks: usize,`  
@@ -5952,7 +5919,7 @@ Validation:
 
 ---
 
-## **10\. CheckpointConfig**
+## **10. CheckpointConfig**
 
 `pub struct CheckpointConfig {`  
     `pub enabled: bool,`  
@@ -5970,7 +5937,7 @@ Validation:
 
 ---
 
-## **11\. Defaults and Validation Flow**
+## **11. Defaults and Validation Flow**
 
 Codex must:
 
@@ -5988,7 +5955,7 @@ Codex must:
 
 On validation failure:
 
-* Provide a human-readable error message (path \+ reason).
+* Provide a human-readable error message (path + reason).
 
 * Do not attempt to start the daemon.
 
@@ -6022,7 +5989,7 @@ Codex must generate at least:
 
 ---
 
-## **1\. Core Unit Tests**
+## **1. Core Unit Tests**
 
 For each core module (`controller`, `resource`, `task`, `container`), Codex must generate unit tests covering:
 
@@ -6064,7 +6031,7 @@ For each core module (`controller`, `resource`, `task`, `container`), Codex must
 
 ---
 
-## **2\. Local Unit Tests**
+## **2. Local Unit Tests**
 
 ### **StorageBackend**
 
@@ -6078,7 +6045,7 @@ For each core module (`controller`, `resource`, `task`, `container`), Codex must
 
 ### **Pager**
 
-* `page_out` \+ `page_in` round-trip.
+* `page_out` + `page_in` round-trip.
 
 * `evict` removes data; repeated calls no-op.
 
@@ -6092,7 +6059,7 @@ For each core module (`controller`, `resource`, `task`, `container`), Codex must
 
 ---
 
-## **3\. Foreign Unit Tests**
+## **3. Foreign Unit Tests**
 
 ### **Protocol Serialization**
 
@@ -6112,15 +6079,15 @@ For each core module (`controller`, `resource`, `task`, `container`), Codex must
 
 ---
 
-## **4\. Security Unit Tests**
+## **4. Security Unit Tests**
 
 ### **SecurityProvider**
 
-* Signing \+ verification succeed with matching key pairs.
+* Signing + verification succeed with matching key pairs.
 
 * Verification fails for tampered data or signatures.
 
-* Encrypt \+ decrypt round-trip.
+* Encrypt + decrypt round-trip.
 
 ### **IntegrityChecker**
 
@@ -6138,7 +6105,7 @@ For each core module (`controller`, `resource`, `task`, `container`), Codex must
 
 ---
 
-## **5\. Integration Tests**
+## **5. Integration Tests**
 
 Codex must generate integration tests that simulate key end-to-end flows:
 
@@ -6190,7 +6157,7 @@ Codex must generate integration tests that simulate key end-to-end flows:
 
    * Triggers Degraded state (high CPU/memory).
 
-   * Then Paused state (user active \+ burst).
+   * Then Paused state (user active + burst).
 
 2. Check:
 
@@ -6202,7 +6169,7 @@ Codex must generate integration tests that simulate key end-to-end flows:
 
 ---
 
-## **6\. Property-Based Tests (Optional but Recommended)**
+## **6. Property-Based Tests (Optional but Recommended)**
 
 Codex should provide fuzz-entry property tests for critical components:
 
@@ -6216,7 +6183,7 @@ These can be stubs if property frameworks aren’t configured, but structure sho
 
 ---
 
-## **7\. Test Harness for Codex**
+## **7. Test Harness for Codex**
 
 To “put Codex on rails,” tests should:
 
@@ -6258,7 +6225,7 @@ Codex must generate:
  Lightweight serialized execution environment used for paging and restoration.
 
 **Runtime Container Instance:**  
- Actual executing container created by merging template \+ skeleton \+ live state.
+ Actual executing container created by merging template + skeleton + live state.
 
 **Critical Section:**  
  Task-defined region where:
