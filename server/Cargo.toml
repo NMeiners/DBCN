@@ -1,9 +1,0 @@
-[package]
-name = "server"
-version = "0.1.0"
-edition = "2021"
-authors = ["NMeiners <nmeiners@example.com>"]
-description = "Server program for DBCN — communicates with the host component."
-license = "MIT OR Apache-2.0"
-
-[dependencies]

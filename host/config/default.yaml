@@ -1,3 +1,0 @@
-# Default configuration for host (used as a baseline)
-log_level: info
-host_addr: "0.0.0.0:4000"

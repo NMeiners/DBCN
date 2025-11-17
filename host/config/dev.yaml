@@ -1,7 +1,0 @@
-# Example development configuration for host
-# Fields currently supported by the minimal loader:
-# - log_level: string (e.g. "info", "debug")
-# - host_addr: optional string (e.g. "127.0.0.1:4000")
-
-log_level: info
-host_addr: "127.0.0.1:4000"
