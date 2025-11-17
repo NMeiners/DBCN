@@ -1,13 +1,24 @@
-# Ensure consistent line endings
-* text=auto
+# Normalize text files and prefer LF line endings everywhere
+* text=auto eol=lf
 
-# Rust source
-*.rs text
+# Provide better diffs for source and configuration
+*.rs text diff=rust
+*.toml text
+*.yml text
+*.yaml text
+*.md text
+*.sh text eol=lf
 
-# Mark common binary files
+# Lockfiles and workflows should always remain normalized
+Cargo.lock text eol=lf
+.github/workflows/*.yml text eol=lf
+
+# Treat common binary assets appropriately
 *.png binary
 *.jpg binary
 *.jpeg binary
 *.gif binary
 *.zip binary
 *.tar.gz binary
+*.tgz binary
+*.ico binary

@@ -1,30 +1,35 @@
-name: Host Windows Build
+name: Windows Smoke Test
 
 on:
   push:
+    branches: [main]
     paths:
-      - 'host/**'
+      - "src/**"
+      - "tests/**"
+      - "Cargo.*"
   pull_request:
+    branches: [main]
     paths:
-      - 'host/**'
+      - "src/**"
+      - "tests/**"
+      - "Cargo.*"
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
 
 jobs:
-  build-host-windows:
+  windows-smoke:
     runs-on: windows-latest
-
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
 
-      - name: Install Rust (stable)
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          profile: minimal
-
-      - name: Show versions
+      - name: Show toolchain
         run: |
           rustc --version
           cargo --version
 
-      - name: Cargo check host
-        run: cargo check -p host --all-targets
+      - name: Cargo test (Windows)
+        run: cargo test --workspace --all-targets

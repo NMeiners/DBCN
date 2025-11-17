@@ -1,28 +1,33 @@
-name: Format & Lint
+name: Documentation Check
 
 on:
   pull_request:
-    branches: [ main ]
+    paths:
+      - "docs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - ".github/**"
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
 
 jobs:
-  fmt-clippy:
+  cargo-doc:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
 
-      - name: Install Rust toolchain
-        uses: actions-rs/toolchain@v1
+      - name: Build docs
+        run: cargo doc --workspace --no-deps
+
+      - name: Check for broken links in Markdown
+        uses: lycheeverse/lychee-action@v1.10.0
         with:
-          toolchain: stable
-          profile: minimal
-
-      - name: Check formatting
-        run: |
-          cargo fmt --version || rustup component add rustfmt
-          cargo fmt -- --check
-
-      - name: Run clippy
-        run: |
-          rustup component add clippy || true
-          cargo clippy --workspace --all-targets -- -D warnings
+          args: >
+            --verbose
+            --exclude-mail
+            --no-progress
+            README.md CONTRIBUTING.md SECURITY.md docs/*.md

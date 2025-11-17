@@ -1,0 +1,43 @@
+[package]
+name = "dbcn"
+version = "0.1.0"
+edition = "2021"
+authors = ["DBCN Team"]
+description = "Distributed Background Computation Network host daemon"
+license = "MIT"
+publish = false
+
+[dependencies]
+async-trait = "0.1"
+anyhow = "1.0"
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.10"
+futures = "0.3"
+parking_lot = "0.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_cbor = "0.11"
+serde_bytes = "0.11"
+tokio = { version = "1.37", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util", "process", "signal"] }
+sha2 = "0.10"
+rand = "0.8"
+ed25519-dalek = { version = "1.0", features = ["std"] }
+aes-gcm = { version = "0.10", features = ["aes"] }
+base64 = "0.21"
+hex = "0.4"
+reqwest = { version = "0.11", default-features = false, features = ["json", "rustls-tls"] }
+sysinfo = "0.30"
+tempfile = "3.10"
+chrono = { version = "0.4", features = ["serde"] }
+bytes = "1.5"
+bincode = "1.3"
+
+[dev-dependencies]
+proptest = "1.3"
+
+[profile.dev]
+incremental = false
+
+[profile.test]
+incremental = false
