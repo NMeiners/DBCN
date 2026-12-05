@@ -2,6 +2,8 @@
 
 The DBCN host daemon orchestrates secure background workloads on contributor machines. It continuously evaluates host resources, schedules work fetched from the DBCN control plane, executes sandboxed containers, and reports telemetry and task results back to the network. The full technical specification lives in `docs/DBCN_DOCS.md`, and this repository implements that spec in Rust.
 
+Note: This program has not been tested for functionality and code is 100% AI generated. Use at your own risk. The associated server program does not exist. Development on this project has been discontinued.
+
 ## Highlights
 
 - **Resource-aware scheduling** – `core::resource` samples CPU, memory, IO, thermal and user-activity data, then feeds budgets into the scheduler to keep the daemon unobtrusive.
@@ -72,5 +74,3 @@ Refer to `docs/DBCN_DOCS.md` for field-by-field definitions and lifecycle diagra
 - [`docs/README_FOR_CODEGEN.md`](docs/README_FOR_CODEGEN.md): Generation rules and module ordering.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): Contribution process and expectations.
 - [`SECURITY.md`](SECURITY.md): Vulnerability disclosure policy.
-
-This project is under active development; please open an issue using the templates in `.github/ISSUE_TEMPLATE` if you run into problems or have suggestions.
