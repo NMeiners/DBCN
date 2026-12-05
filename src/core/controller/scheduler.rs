@@ -77,7 +77,7 @@ impl Scheduler {
             let score = Self::score(task, ready.order(), budget);
             scored.push((score, ready));
         }
-        scored.sort_by(|a, b| b.0.cmp(&a.0));
+        scored.sort_by_key(|a| std::cmp::Reverse(a.0));
         let mut scheduled = Vec::new();
         for (_score, ready) in scored {
             let task = ready.task();
